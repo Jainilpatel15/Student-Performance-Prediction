@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #43e97b, #38f9d7);
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+        }
+
+        .error-text {
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>📊 Prediction Result</h2>
+
+    <h3>{{ prediction }}</h3>
+
+    {% if grade %}
+    <p><strong>Predicted Grade:</strong> {{ grade }}</p>
+    {% endif %}
+
+    {% if error %}
+    <p class="error-text">{{ error }}</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">🔙 Go Back</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "model": "RandomForestRegressor",
+  "dataset": "Student_Performance.csv",
+  "samples": 5000,
+  "metrics": {
+    "accuracy_percent": 98.61,
+    "r2_score": 0.9861,
+    "mae": 1.5514,
+    "rmse": 2.2427
+  },
+  "notes": "Metrics are calculated on a holdout test split (20%)."
+}

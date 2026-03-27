@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Records</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6fb;
+        }
+
+        .navbar {
+            background: #5a2ea6;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #ececf7;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        thead {
+            background: #f2efff;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ececf7;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            color: #666;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div>📘 Student Records</div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Records Overview</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Name</th>
+                            <th>Student ID</th>
+                            <th>Gender</th>
+                            <th>Age</th>
+                            <th>Level</th>
+                            <th>Course</th>
+                            <th>Study Hours</th>
+                            <th>Attendance</th>
+                            <th>Previous Marks</th>
+                            <th>Sleep Hours</th>
+                            <th>Internet</th>
+                            <th>Participation</th>
+                            <th>Assignment</th>
+                            <th>Prep</th>
+                            <th>Predicted Score</th>
+                            <th>Grade</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in records %}
+                        <tr>
+                            <td>{{ row.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>{{ row.get_prediction_type_display }}</td>
+                            <td>{{ row.name|default:"-" }}</td>
+                            <td>{{ row.student_id|default:"-" }}</td>
+                            <td>{{ row.gender|default:"-" }}</td>
+                            <td>{{ row.age|default:"-" }}</td>
+                            <td>{{ row.study_level|default:"-" }}</td>
+                            <td>{{ row.course|default:"-" }}</td>
+                            <td>{{ row.study_hours }}</td>
+                            <td>{{ row.attendance }}</td>
+                            <td>{{ row.previous_marks }}</td>
+                            <td>{{ row.sleep_hours|default:"-" }}</td>
+                            <td>{{ row.internet_usage|default:"-" }}</td>
+                            <td>{{ row.participation|default:"-" }}</td>
+                            <td>{{ row.assignment|default:"-" }}</td>
+                            <td>{{ row.prep|default:"-" }}</td>
+                            <td>{{ row.predicted_score|default:"-" }}</td>
+                            <td>{{ row.predicted_grade|default:"-" }}</td>
+                            <td>{{ row.predicted_result|default:"-" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="19" class="empty-state">No records yet. Submit a prediction to see data here.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
