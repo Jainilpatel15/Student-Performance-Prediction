@@ -96,6 +96,79 @@
         .nav-links a:hover {
             text-decoration: underline;
         }
+
+        .stat-value {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #4caf50;
+            font-weight: bold;
+            margin-top: 5px;
+            padding: 2px 6px;
+            background: #e8f5e9;
+            border-radius: 4px;
+            width: fit-content;
+        }
+
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+            }
+        }
+
+        .skeleton-loader {
+            animation: skeleton-loading 1s linear infinite alternate;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-color: #f0f0f0;
+            }
+
+            100% {
+                background-color: #e0e0e0;
+            }
+        }
+
+        .card-loading {
+            min-height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .card h3 {
+            transition: color 0.3s ease;
+        }
+
+        .card-error {
+            color: #d32f2f;
+        }
     </style>
 </head>
 
@@ -116,18 +189,27 @@
         <!-- Top Cards -->
         <div class="cards">
             <div class="card">
-                <h3>3457</h3>
-                <p>Student Count</p>
+                <h3 id="stat-total-students" class="stat-value card-loading">...</h3>
+                <p>Total Students</p>
+                <div class="live-badge"><span class="live-indicator"></span>Live Data</div>
             </div>
 
             <div class="card">
-                <h3>83.7%</h3>
-                <p>Attendance</p>
+                <h3 id="stat-predictions-made" class="stat-value card-loading">...</h3>
+                <p>Predictions Made</p>
+                <div class="live-badge"><span class="live-indicator"></span>Live Data</div>
             </div>
 
             <div class="card">
-                <h3>77%</h3>
-                <p>Average Marks</p>
+                <h3 id="stat-avg-accuracy" class="stat-value card-loading">...</h3>
+                <p>Avg. Accuracy</p>
+                <div class="live-badge"><span class="live-indicator"></span>Live Data</div>
+            </div>
+
+            <div class="card">
+                <h3 id="stat-total-records" class="stat-value card-loading">...</h3>
+                <p>Total Records</p>
+                <div class="live-badge"><span class="live-indicator"></span>Live Data</div>
             </div>
         </div>
 
@@ -183,8 +265,125 @@
                 }]
             }
         });
-    </script>
 
+        // Dashboard Stats Logic - LIVE POLLING
+        let pollIntervalId = null;
+        let currentStats = {
+            total_students: 0,
+            predictions_made: 0,
+            avg_accuracy: 0,
+            total_records: 0
+        };
+
+        function animateValue(obj, start, end, duration, isPercentage = false) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+
+                // Ease out cubic
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+
+                let currentVal = start + (end - start) * easeOut;
+
+                if (isPercentage) {
+                    obj.innerHTML = currentVal.toFixed(2) + '%';
+                } else {
+                    obj.innerHTML = Math.floor(currentVal);
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    // Force exact final value at the end
+                    if (isPercentage) {
+                        obj.innerHTML = end.toFixed(2) + '%';
+                    } else {
+                        obj.innerHTML = end;
+                    }
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        async function refreshDashboardStats() {
+            try {
+                const response = await fetch('/api/dashboard-stats/');
+                if (!response.ok) throw new Error('Failed to fetch data');
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const data = result.data;
+
+                    const elStudents = document.getElementById('stat-total-students');
+                    const elPredictions = document.getElementById('stat-predictions-made');
+                    const elAccuracy = document.getElementById('stat-avg-accuracy');
+                    const elRecords = document.getElementById('stat-total-records');
+
+                    // Remove loading skeleton on first load
+                    [elStudents, elPredictions, elAccuracy, elRecords].forEach(el => {
+                        el.classList.remove('card-loading', 'card-error');
+                    });
+
+                    // Animate values - use current as start, new as end
+                    animateValue(elStudents, currentStats.total_students, data.total_students, 1500, false);
+                    animateValue(elPredictions, currentStats.predictions_made, data.predictions_made, 1500, false);
+                    animateValue(elAccuracy, currentStats.avg_accuracy, data.avg_accuracy, 1500, true);
+                    animateValue(elRecords, currentStats.total_records, data.total_records, 1500, false);
+
+                    // Update current stats for next refresh
+                    currentStats = data;
+                } else {
+                    console.error("Error from API:", result.error);
+                    showStatsError();
+                }
+            } catch (error) {
+                console.error("Dashboard stats error:", error);
+                showStatsError();
+            }
+        }
+
+        function showStatsError() {
+            const elements = [
+                document.getElementById('stat-total-students'),
+                document.getElementById('stat-predictions-made'),
+                document.getElementById('stat-avg-accuracy'),
+                document.getElementById('stat-total-records')
+            ];
+
+            elements.forEach(el => {
+                el.innerHTML = 'N/A';
+                el.classList.add('card-error');
+                el.classList.remove('card-loading');
+            });
+        }
+
+        function startLivePolling() {
+            // Initial load
+            refreshDashboardStats();
+
+            // Poll every 4 seconds for live updates
+            pollIntervalId = setInterval(() => {
+                refreshDashboardStats();
+            }, 4000);
+        }
+
+        function stopLivePolling() {
+            if (pollIntervalId) {
+                clearInterval(pollIntervalId);
+                pollIntervalId = null;
+            }
+        }
+
+        // Make refreshDashboardStats globally accessible
+        window.refreshDashboardStats = refreshDashboardStats;
+
+        document.addEventListener('DOMContentLoaded', startLivePolling);
+
+        // Stop polling when user leaves the page
+        window.addEventListener('beforeunload', stopLivePolling);
+    </script>
 </body>
 
 </html>

@@ -42,7 +42,8 @@ X = pd.get_dummies(X, drop_first=True)
 # -------------------------------
 # 6. Feature Columns Save
 # -------------------------------
-feature_columns = X.columns
+# Convert to regular strings to avoid StringDtype issues
+feature_columns = [str(col) for col in X.columns]
 
 # -------------------------------
 # 7. Split Data for Evaluation

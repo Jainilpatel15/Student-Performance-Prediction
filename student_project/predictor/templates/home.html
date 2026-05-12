@@ -4,178 +4,865 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-
+    <title>Student System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial;
-            background: #f4f6fb;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* Navbar */
-        .navbar {
-            background: #5a2ea6;
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: white;
-            margin-left: 20px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .nav-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* Container */
-        .container {
-            padding: 40px;
-        }
-
-        h2 {
-            margin-bottom: 30px;
-        }
-
-        /* Cards Grid */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        /* Card (UPGRADED) */
-        .card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px) scale(1.02);
-        }
-
-        /* Image Section (BIG IMAGE) */
-        .img-box {
-            width: 100%;
-            height: 180px;
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
             background: #f0f2ff;
             display: flex;
-            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 210px;
+            min-height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 12px rgba(90, 46, 166, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            background: linear-gradient(135deg, #6a1b9a, #7c3aed);
+            padding: 28px 20px 22px;
+            display: flex;
+            flex-direction: column;
             align-items: center;
+            gap: 8px;
         }
 
-        .img-box img {
-            width: 90%;
-            height: 100%;
-            object-fit: contain;
+        .sidebar-logo .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
         }
 
-        /* Content */
-        .card-content {
-            padding: 20px;
+        .sidebar-logo span {
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.3px;
         }
 
-        .card h3 {
-            margin: 10px 0;
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .card p {
-            color: #666;
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
         }
 
-        .icon {
-            font-size: 30px;
+        .nav-item:hover {
+            background: #f3eeff;
+            color: #6a1b9a;
         }
 
-        /* Button */
-        .card button {
-            margin-top: 15px;
-            padding: 10px;
-            width: 100%;
+        .nav-item.active {
+            background: #ede7f6;
+            color: #6a1b9a;
+            font-weight: 700;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 16px;
+            width: 22px;
+            text-align: center;
+        }
+
+        /* Admin footer */
+        .sidebar-footer {
+            padding: 14px 16px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .admin-info p {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .admin-info small {
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* ── MAIN ── */
+        .main {
+            margin-left: 210px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: #fff;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 420px;
+            display: flex;
+            align-items: center;
+            background: #f4f6fb;
+            border-radius: 10px;
+            padding: 9px 14px;
+            gap: 8px;
+        }
+
+        .search-box input {
             border: none;
-            border-radius: 8px;
-            background: linear-gradient(45deg, #5a2ea6, #7b4dff);
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+            width: 100%;
+            color: #444;
         }
 
-        .card button:hover {
-            opacity: 0.9;
+        .search-box .search-icon {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .topbar-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f4f6fb;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            color: #555;
+        }
+
+        .badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #7c3aed;
+            color: #fff;
+            font-size: 9px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: #6a1b9a;
+            color: #6a1b9a;
+        }
+
+        /* ── CONTENT ── */
+        .content {
+            padding: 28px;
+        }
+
+        /* WELCOME BANNER */
+        .welcome-banner {
+            background: linear-gradient(120deg, #f3eeff 60%, #e8f4ff 100%);
+            border-radius: 18px;
+            padding: 32px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .welcome-banner p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .banner-img {
+            font-size: 80px;
+            line-height: 1;
+            color: #7c3aed;
+        }
+
+        .wave-icon {
+            color: #f59e0b;
+        }
+
+        /* STAT CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.purple {
+            background: #ede7f6;
+            color: #6a1b9a;
+        }
+
+        .stat-icon.blue {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .stat-icon.green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .stat-icon.orange {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a2e;
+            min-height: 28px;
+        }
+
+        .stat-info p {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .stat-info .trend {
+            font-size: 12px;
+            color: #4caf50;
+            font-weight: 600;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .loading-shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 6px;
+            color: transparent !important;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            color: #10b981;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        /* PREDICTION CARDS */
+        .pred-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .pred-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pred-card-left {
+            flex: 1;
+        }
+
+        .pred-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+
+        .pred-card-icon.purple {
+            background: linear-gradient(135deg, #7c3aed, #6a1b9a);
+        }
+
+        .pred-card-icon.green {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .pred-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .pred-card h3.purple {
+            color: #6a1b9a;
+        }
+
+        .pred-card h3.green {
+            color: #059669;
+        }
+
+        .pred-card p {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .pred-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .pred-btn:hover {
+            opacity: 0.88;
+        }
+
+        .pred-btn.purple {
+            background: #6a1b9a;
+            color: #fff;
+        }
+
+        .pred-btn.green {
+            background: #059669;
+            color: #fff;
+        }
+
+        .pred-card-img {
+            font-size: 70px;
+            line-height: 1;
+            margin-left: 10px;
+            opacity: 0.15;
+        }
+
+        /* QUICK INSIGHTS */
+        .insights-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px 28px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .insights-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .insight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .insight-icon.purple {
+            background: #ede7f6;
+            color: #6a1b9a;
+        }
+
+        .insight-icon.orange {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .insight-icon.blue {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .insight-icon.green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .insight-info p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .insight-info .val {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .insight-info .val.purple {
+            color: #6a1b9a;
+        }
+
+        .insight-info .val.orange {
+            color: #f97316;
+        }
+
+        .insight-info .val.blue {
+            color: #0ea5e9;
+        }
+
+        .insight-info .val.green {
+            color: #10b981;
+        }
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .insights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+            }
+
+            .sidebar-logo span,
+            .nav-item span,
+            .sidebar-footer .admin-info {
+                display: none;
+            }
+
+            .main {
+                margin-left: 60px;
+            }
+
+            .pred-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <div class="navbar">
-        <div>🎓 Student System</div>
-
-        <div class="nav-links">
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-            <a href="{% url 'records' %}">Records</a>
-            <a href="{% url 'logout' %}">Logout</a>
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>Student System</span>
         </div>
-    </div>
 
-    <!-- Main Content -->
-    <div class="container">
+        <nav class="sidebar-nav">
+            <a href="{% url 'home' %}" class="nav-item active">
+                <i class="nav-icon fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="{% url 'performance' %}" class="nav-item">
+                <i class="nav-icon fas fa-chart-line"></i>
+                <span>Prediction</span>
+            </a>
+            <a href="{% url 'records' %}" class="nav-item">
+                <i class="nav-icon fas fa-folder-open"></i>
+                <span>Records</span>
+            </a>
+        </nav>
 
-        <h2>Welcome 👋</h2>
+        <div class="sidebar-footer">
+            <div class="admin-avatar"><i class="fas fa-user"></i></div>
+            <div class="admin-info">
+                <p>Admin User</p>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </aside>
 
-        <div class="cards">
+    <!-- ── MAIN ── -->
+    <div class="main">
 
-            {% load static %}
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Search anything...">
+            </div>
+            <div class="topbar-right">
+                <button class="icon-btn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+                <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
 
-            <!-- Performance Prediction -->
-            <div class="card">
-                <div class="img-box">
-                    <img src="{% static 'images/performance.png' %}" alt="Performance prediction">
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome back, Admin! <i class="fas fa-hand-wave wave-icon"></i></h2>
+                    <p>Track, analyze and improve student performance with AI.</p>
                 </div>
+                <div class="banner-img"><i class="fas fa-graduation-cap"></i></div>
+            </div>
 
-                <div class="card-content">
-                    <div class="icon">🎯</div>
-                    <h3>Performance Prediction</h3>
-                    <p>Predict student performance based on study hours and attendance.</p>
-
-                    <a href="{% url 'performance' %}">
-                        <button type="button">Start Prediction</button>
-                    </a>
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <p>Total Students</p>
+                        <h3 id="stat-students" class="loading-shimmer">{{ total_students|default:"0" }}</h3>
+                        <span class="trend"><i class="fas fa-arrow-up"></i> <span id="stat-students-month">{{
+                                students_this_month|default:"0" }}</span> this month</span>
+                        <span class="live-indicator"><span class="live-dot"></span>Live Data</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-chart-bar"></i></div>
+                    <div class="stat-info">
+                        <p>Predictions Made</p>
+                        <h3 id="stat-predictions" class="loading-shimmer">{{ predictions_made|default:"0" }}</h3>
+                        <span class="trend"><i class="fas fa-arrow-up"></i> <span id="stat-predictions-month">{{
+                                predictions_this_month|default:"0" }}</span> this month</span>
+                        <span class="live-indicator"><span class="live-dot"></span>Live Data</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <p>Avg. Accuracy</p>
+                        <h3 id="stat-accuracy" class="loading-shimmer">{{ avg_accuracy|default:"0" }}%</h3>
+                        <span class="trend"><i class="fas fa-chart-line"></i> Model Performance</span>
+                        <span class="live-indicator"><span class="live-dot"></span>Live Data</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-clipboard-list"></i></div>
+                    <div class="stat-info">
+                        <p>Total Records</p>
+                        <h3 id="stat-records" class="loading-shimmer">{{ total_records|default:"0" }}</h3>
+                        <span class="trend"><i class="fas fa-arrow-up"></i> <span id="stat-records-month">{{
+                                records_this_month|default:"0" }}</span> this month</span>
+                        <span class="live-indicator"><span class="live-dot"></span>Live Data</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Result Prediction -->
-            <div class="card">
-                <div class="img-box">
-                    <img src="{% static 'images/result.png' %}" alt="Result prediction">
+            <!-- PREDICTION CARDS -->
+            <div class="pred-grid">
+                <div class="pred-card">
+                    <div class="pred-card-left">
+                        <div class="pred-card-icon purple"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="purple">Performance Prediction</h3>
+                        <p>Predict student performance based on study hours, attendance and other factors.</p>
+                        <a href="{% url 'performance' %}" class="pred-btn purple">Start Prediction <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="pred-card-img"><i class="fas fa-chart-line"></i></div>
                 </div>
 
-                <div class="card-content">
-                    <div class="icon">📊</div>
-                    <h3>Result Prediction</h3>
-                    <p>Analyze and predict exam results using AI models.</p>
+                <div class="pred-card">
+                    <div class="pred-card-left">
+                        <div class="pred-card-icon green"><i class="fas fa-chart-pie"></i></div>
+                        <h3 class="green">Result Prediction</h3>
+                        <p>Analyze and predict exam results using advanced AI models.</p>
+                        <a href="{% url 'result_prediction' %}" class="pred-btn green">View Results <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="pred-card-img"><i class="fas fa-clipboard-check"></i></div>
+                </div>
+            </div>
 
-                    <a href="{% url 'result_prediction' %}">
-                        <button type="button">View Results</button>
-                    </a>
+            <!-- QUICK INSIGHTS -->
+            <div class="insights-card">
+                <h3><i class="fas fa-chart-line"></i> Quick Insights</h3>
+                <div class="insights-grid">
+                    <div class="insight-item">
+                        <div class="insight-icon purple"><i class="fas fa-user-graduate"></i></div>
+                        <div class="insight-info">
+                            <p>Top Performing</p>
+                            <div class="val purple" id="insight-top">{{ top_performing|default:"0" }} Students</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon orange"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="insight-info">
+                            <p>At Risk</p>
+                            <div class="val orange" id="insight-risk">{{ at_risk|default:"0" }} Students</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon blue"><i class="fas fa-clock"></i></div>
+                        <div class="insight-info">
+                            <p>Avg. Study Hours</p>
+                            <div class="val blue" id="insight-hours">{{ avg_study_hours|default:"0" }} hrs/day</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon green"><i class="fas fa-chart-area"></i></div>
+                        <div class="insight-info">
+                            <p>Pass Rate</p>
+                            <div class="val green" id="insight-pass">{{ pass_rate|default:"0" }}%</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
         </div>
-
     </div>
+
+    <script>
+        // Animated counter function
+        function animateCounter(element, start, end, duration, isPercent = false, decimals = 0) {
+            let startTime = null;
+            const step = (timestamp) => {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = start + (end - start) * progress;
+
+                if (isPercent) {
+                    element.textContent = value.toFixed(decimals) + '%';
+                } else {
+                    element.textContent = Math.floor(value);
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            };
+            requestAnimationFrame(step);
+        }
+
+        // Load dashboard stats
+        function loadDashboardStats() {
+            fetch('/api/dashboard-stats/')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        const data = result.data;
+
+                        // Remove loading shimmer
+                        document.querySelectorAll('.loading-shimmer').forEach(el => {
+                            el.classList.remove('loading-shimmer');
+                        });
+
+                        // Animate main stats
+                        const studentsEl = document.getElementById('stat-students');
+                        const predictionsEl = document.getElementById('stat-predictions');
+                        const accuracyEl = document.getElementById('stat-accuracy');
+                        const recordsEl = document.getElementById('stat-records');
+
+                        animateCounter(studentsEl, 0, data.total_students, 1500);
+                        animateCounter(predictionsEl, 0, data.predictions_made, 1500);
+                        animateCounter(accuracyEl, 0, data.avg_accuracy, 1500, true, 1);
+                        animateCounter(recordsEl, 0, data.total_records, 1500);
+
+                        // Update monthly stats
+                        document.getElementById('stat-students-month').textContent = data.students_this_month;
+                        document.getElementById('stat-predictions-month').textContent = data.predictions_this_month;
+                        document.getElementById('stat-records-month').textContent = data.records_this_month;
+
+                        // Update insights
+                        document.getElementById('insight-top').textContent = data.top_performing + ' Students';
+                        document.getElementById('insight-risk').textContent = data.at_risk + ' Students';
+                        document.getElementById('insight-hours').textContent = data.avg_study_hours + ' hrs/day';
+                        document.getElementById('insight-pass').textContent = data.pass_rate + '%';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading dashboard stats:', error);
+                    document.querySelectorAll('.loading-shimmer').forEach(el => {
+                        el.classList.remove('loading-shimmer');
+                        el.textContent = 'N/A';
+                    });
+                });
+        }
+
+        // Load stats on page load
+        window.addEventListener('DOMContentLoaded', loadDashboardStats);
+
+        // Auto-refresh every 30 seconds
+        setInterval(loadDashboardStats, 30000);
+    </script>
 
 </body>
 

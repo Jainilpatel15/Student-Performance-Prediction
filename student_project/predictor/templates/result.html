@@ -1,52 +1,938 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Result</title>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
-            background: linear-gradient(to right, #43e97b, #38f9d7);
-            text-align: center;
-            padding-top: 100px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fb;
+            display: flex;
+            min-height: 100vh;
         }
 
-        .box {
-            background: white;
-            padding: 30px;
-            width: 350px;
-            margin: auto;
+        /* Sidebar */
+        .sidebar {
+            width: 214px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #6b2fb5 0%, #5a2596 100%);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 32px 20px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+        }
+
+        .sidebar-logo span {
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
             border-radius: 10px;
-        }
-
-        a {
             text-decoration: none;
-            color: blue;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
         }
 
-        .error-text {
-            color: #c62828;
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-promo {
+            margin: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .sidebar-promo .promo-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-promo p {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-promo small {
+            font-size: 12px;
+            opacity: 0.9;
+            display: block;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .promo-btn {
+            background: #fff;
+            color: #6b2fb5;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .promo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .admin-info p {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .admin-info small {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Main */
+        .main {
+            margin-left: 214px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f5f7fb;
+        }
+
+        .topbar {
+            background: #fff;
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .topbar h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: #6b2fb5;
+            color: #6b2fb5;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        /* Result Header */
+        .result-header {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .result-header-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #6b2fb5, #8b5cf6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+        }
+
+        .result-header h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .result-header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Result Grid */
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+        }
+
+        /* Gauge Card */
+        .gauge-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .gauge-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 36px;
+        }
+
+        .gauge-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .performance-badge {
+            padding: 10px 18px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .performance-badge.excellent {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .performance-badge.good {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .performance-badge.average {
+            background: #fed7aa;
+            color: #ea580c;
+        }
+
+        .performance-badge.poor {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .performance-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .performance-badge.excellent .dot {
+            background: #16a34a;
+        }
+
+        .performance-badge.good .dot {
+            background: #2563eb;
+        }
+
+        .performance-badge.average .dot {
+            background: #ea580c;
+        }
+
+        .performance-badge.poor .dot {
+            background: #dc2626;
+        }
+
+        /* Speedometer */
+        .speedometer-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto 10px;
+        }
+
+        .speedometer-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .gauge-track {
+            fill: none;
+            stroke-width: 38;
+            stroke-linecap: round;
+        }
+
+        .needle-group {
+            transform-origin: 250px 250px;
+            transition: transform 2.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .needle-line {
+            stroke: #5a4a4a;
+            stroke-width: 12;
+            stroke-linecap: round;
+        }
+
+        .gauge-center {
+            text-align: center;
+            margin-top: 30px; /* Increased downward spacing */
+            position: relative;
+            z-index: 10;
+        }
+
+        .gauge-label {
+            font-size: 16px;
+            color: #4a5568;
+            font-weight: 800;
+            margin-bottom: 8px; /* Increased from 4px */
+        }
+
+        .gauge-value {
+            font-size: 96px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 12px; /* Increased from 2px */
+            letter-spacing: -3px;
+        }
+
+        .gauge-value.excellent {
+            color: #22c55e;
+        }
+
+        .gauge-value.good {
+            color: #3b82f6;
+        }
+
+        .gauge-value.average {
+            color: #f97316;
+        }
+
+        .gauge-value.poor {
+            color: #1eb372;
+        }
+
+        /* Matching the design colors */
+        .gauge-status {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 20px; /* Increased from 14px */
+        }
+
+        .gauge-status.excellent {
+            color: #22c55e;
+        }
+
+        .gauge-status.good {
+            color: #3b82f6;
+        }
+
+        .gauge-status.average {
+            color: #f97316;
+        }
+
+        .gauge-status.poor {
+            color: #1eb372;
+        }
+
+        .gauge-substatus-badge {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .gauge-substatus-badge.excellent {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .gauge-substatus-badge.good {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .gauge-substatus-badge.average {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .gauge-substatus-badge.poor {
+            background: #e1f7ec;
+            color: #0d8a54;
+        }
+
+        .gauge-scale {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 45px;
+            margin-top: 15px;
+        }
+
+        .gauge-scale span {
+            font-size: 15px;
+            color: #64748b;
+            font-weight: 800;
+        }
+
+        .gauge-exact {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Performance Panel */
+        .performance-panel {
+            background: #f8f9fc;
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .panel-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        .message-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 24px;
+            border-left: 4px solid;
+        }
+
+        .message-box.excellent {
+            border-color: #16a34a;
+        }
+
+        .message-box.good {
+            border-color: #2563eb;
+        }
+
+        .message-box.average {
+            border-color: #ea580c;
+        }
+
+        .message-box.poor {
+            border-color: #dc2626;
+        }
+
+        .message-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .message-title.excellent {
+            color: #16a34a;
+        }
+
+        .message-title.good {
+            color: #2563eb;
+        }
+
+        .message-title.average {
+            color: #ea580c;
+        }
+
+        .message-title.poor {
+            color: #dc2626;
+        }
+
+        .message-text {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .breakdown-section {
+            margin-bottom: 24px;
+        }
+
+        .breakdown-item {
+            margin-bottom: 20px;
+        }
+
+        .breakdown-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .breakdown-label span {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .breakdown-label .value {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Float animation for the gauge center dot */
+        @keyframes floatPivot {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating-pivot {
+            animation: floatPivot 3s infinite ease-in-out;
+        }
+
+        /* Fade-in animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        .progress-bar.purple {
+            background: linear-gradient(90deg, #a855f7, #9333ea);
+        }
+
+        .progress-bar.blue {
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+        }
+
+        .progress-bar.orange {
+            background: linear-gradient(90deg, #fb923c, #f97316);
+        }
+
+        .progress-bar.green {
+            background: linear-gradient(90deg, #4ade80, #22c55e);
+        }
+
+        .recommendation-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .recommendation-box i {
+            font-size: 26px;
+            color: #8b5cf6;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .recommendation-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #8b5cf6;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-text {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1200px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<div class="box">
-    <h2>📊 Prediction Result</h2>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>Student System</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'home' %}" class="nav-item">
+                <i class="nav-icon fas fa-home"></i><span>Home</span>
+            </a>
+            <a href="{% url 'performance' %}" class="nav-item">
+                <i class="nav-icon fas fa-chart-line"></i><span>Prediction</span>
+            </a>
+            <a href="{% url 'records' %}" class="nav-item">
+                <i class="nav-icon fas fa-folder-open"></i><span>Records</span>
+            </a>
+        </nav>
+        <div class="sidebar-promo">
+            <div class="promo-icon"><i class="fas fa-trophy"></i></div>
+            <p>Better Insights<br>Better Results</p>
+            <small>AI-powered predictions to improve student performance.</small>
+            <button class="promo-btn">Learn More</button>
+        </div>
+        <div class="sidebar-footer">
+            <div class="admin-avatar"><i class="fas fa-user"></i></div>
+            <div class="admin-info">
+                <p>Admin User</p><small>Administrator</small>
+            </div>
+        </div>
+    </aside>
 
-    <h3>{{ prediction }}</h3>
+    <div class="main">
+        <div class="topbar">
+            <h2><i class="fas fa-bars"></i> Prediction Result</h2>
+            <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
 
-    {% if grade %}
-    <p><strong>Predicted Grade:</strong> {{ grade }}</p>
-    {% endif %}
+        <div class="content">
+            {% if error %}
+            <div
+                style="background: #fff; border-radius: 16px; padding: 48px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+                <i class="fas fa-exclamation-triangle"
+                    style="font-size: 56px; color: #dc2626; margin-bottom: 20px;"></i>
+                <h3 style="font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px;">Prediction Failed
+                </h3>
+                <p style="color: #6b7280; margin-bottom: 28px;">{{ error }}</p>
+                <a href="{% url 'home' %}"
+                    style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #6b2fb5, #8b5cf6); color: #fff; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700;"><i
+                        class="fas fa-home"></i> Go Home</a>
+            </div>
+            {% elif prediction_score %}
 
-    {% if error %}
-    <p class="error-text">{{ error }}</p>
-    {% endif %}
+            <div class="result-header">
+                <div class="result-header-icon"><i class="fas fa-chart-line"></i></div>
+                <div>
+                    <h3>Prediction Result</h3>
+                    <p>AI predicted performance based on the provided details</p>
+                </div>
+            </div>
 
-    <a href="{% url 'home' %}">🔙 Go Back</a>
-</div>
+            <div class="result-grid">
+                <div class="gauge-card">
+                    <div class="gauge-header">
+                        <div class="gauge-title">Predicted Score</div>
+                        <div class="performance-badge {{ result_tone }}">
+                            <span class="dot"></span>
+                            {{ result_label }}
+                        </div>
+                    </div>
+
+                    <div class="speedometer-wrapper">
+                        <svg class="speedometer-svg" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="speedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#ff5e62;stop-opacity:1" />
+                                    <stop offset="25%" style="stop-color:#ff9966;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#f1c40f;stop-opacity:1" />
+                                    <stop offset="75%" style="stop-color:#8eac50;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2ecc71;stop-opacity:1" />
+                                </linearGradient>
+                                <filter id="shadowY" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity="0.08" />
+                                </filter>
+                            </defs>
+
+                            <!-- Track with full gradient -->
+                            <path class="gauge-track" stroke="url(#speedGradient)"
+                                d="M 70 250 A 180 180 0 0 1 430 250" />
+
+                            <g class="needle-group" id="speedometer-needle" style="transform: rotate(-90deg);"
+                                filter="url(#shadowY)">
+                                <!-- Needle Stick -->
+                                <line class="needle-line" x1="250" y1="250" x2="250" y2="80" />
+                                <!-- Center Circles (Pivot) -->
+                                <g class="floating-pivot">
+                                    <circle cx="250" cy="250" r="28" fill="#ffffff" />
+                                    <circle cx="250" cy="250" r="16" fill="#fca5a5" opacity="0.9" />
+                                    <circle cx="250" cy="250" r="6" fill="#5a4a4a" />
+                                </g>
+                            </g>
+                        </svg>
+
+                        <div class="gauge-center fade-in-up">
+                            <div class="gauge-label">Predicted Score</div>
+                            <div class="gauge-value {{ result_tone }}" id="main-score-counter" data-target="{{ prediction_percent|default:0 }}">0%</div>
+                            <div class="gauge-status {{ result_tone }}">{{ result_label }}</div>
+                            <div class="gauge-substatus-badge {{ result_tone }}">{{ result_subtitle }}</div>
+                        </div>
+                    </div>
+
+                    <div class="gauge-scale fade-in-up delay-1">
+                        <span>0</span>
+                        <span>50</span>
+                        <span>100</span>
+                    </div>
+                    <div class="gauge-exact fade-in-up delay-1">Exact score: {{ prediction_score }} out of 100</div>
+                </div>
+
+                <div class="performance-panel">
+                    <div class="panel-title fade-in-up">{{ result_label }}</div>
+
+                    <div class="message-box {{ result_tone }} fade-in-up delay-1">
+                        <div class="message-title {{ result_tone }}">Great job!</div>
+                        <div class="message-text">{{ result_message }}</div>
+                    </div>
+
+                    <div class="breakdown-section">
+                        {% for item in breakdown_items %}
+                        <div class="breakdown-item fade-in-up delay-2">
+                            <div class="breakdown-label">
+                                <span>{{ item.label }}</span>
+                                <span class="value counter-value" data-target="{{ item.value }}">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-bar {{ item.color }}" style="width: 0%;"
+                                    data-width="{{ item.value }}"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="recommendation-box fade-in-up delay-3">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <div class="recommendation-title">Recommendation</div>
+                            <div class="recommendation-text">{{ result_recommendation }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% else %}
+            <div
+                style="background: #fff; border-radius: 16px; padding: 48px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+                <p style="color: #6b7280; font-size: 16px;">{{ prediction }}</p>
+                <a href="{% url 'home' %}"
+                    style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #6b2fb5, #8b5cf6); color: #fff; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 24px;"><i
+                        class="fas fa-home"></i> Go Home</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+        <script>
+            window.addEventListener('DOMContentLoaded', function () {
+                const needle = document.getElementById('speedometer-needle');
+                const score = parseFloat("{{ prediction_percent|default:0 }}") || 0;
+    
+                // Rotate needle (-90deg to 90deg for 0-100%)
+                const angle = -90 + (score * 1.8);
+    
+                setTimeout(() => {
+                    if (needle) {
+                        needle.style.transform = `rotate(${angle}deg)`;
+                    }
+                }, 100);
+    
+                // Animate progress bars and their percentage counters smoothly
+                setTimeout(() => {
+                    // Animate progress bars
+                    document.querySelectorAll('.progress-bar').forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                    });
+    
+                    // Animate percentage counters
+                    document.querySelectorAll('.counter-value').forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target')) || 0;
+                        const duration = 1500; // 1.5 seconds
+                        const frameRate = 1000 / 60; // 60fps
+                        const totalFrames = Math.round(duration / frameRate);
+                        let frame = 0;
+    
+                        const counterInterval = setInterval(() => {
+                            frame++;
+                            const progress = frame / totalFrames;
+                            
+                            // Ease out functionality
+                            const currentCount = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+                            
+                            counter.innerText = currentCount + '%';
+    
+                            if (frame >= totalFrames) {
+                                clearInterval(counterInterval);
+                                counter.innerText = target + '%';
+                            }
+                        }, frameRate);
+                    });
+
+                    // Animate main big score
+                    const mainCounter = document.getElementById('main-score-counter');
+                    if(mainCounter) {
+                        const target = parseInt(mainCounter.getAttribute('data-target')) || 0;
+                        const duration = 2000; // slightly longer for the main score
+                        const frameRate = 1000 / 60;
+                        const totalFrames = Math.round(duration / frameRate);
+                        let frame = 0;
+
+                        const mainInterval = setInterval(() => {
+                            frame++;
+                            const progress = frame / totalFrames;
+                            // cubic ease out
+                            const currentCount = Math.round(target * (1 - Math.pow(1 - progress, 4)));
+                            
+                            mainCounter.innerText = currentCount + '%';
+
+                            if (frame >= totalFrames) {
+                                clearInterval(mainInterval);
+                                mainCounter.innerText = target + '%';
+                            }
+                        }, frameRate);
+                    }
+                }, 300);
+            });
+        </script>
 
 </body>
+
 </html>

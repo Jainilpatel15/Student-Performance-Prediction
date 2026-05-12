@@ -5,157 +5,1066 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Records</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial;
-            background: #f4f6fb;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .navbar {
-            background: #5a2ea6;
-            color: white;
-            padding: 15px 30px;
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f2ff;
             display: flex;
-            justify-content: space-between;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 210px;
+            height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 12px rgba(90, 46, 166, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            background: linear-gradient(135deg, #6a1b9a, #7c3aed);
+            padding: 28px 20px 22px;
+            display: flex;
+            flex-direction: column;
             align-items: center;
+            gap: 8px;
         }
 
-        .nav-links a {
-            color: white;
-            margin-left: 20px;
+        .sidebar-logo .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .sidebar-logo span {
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
             text-decoration: none;
-            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
         }
 
-        .nav-links a:hover {
-            text-decoration: underline;
+        .nav-item:hover {
+            background: #f3eeff;
+            color: #6a1b9a;
         }
 
-        .container {
-            max-width: 1300px;
-            margin: 40px auto;
-            padding: 20px;
+        .nav-item.active {
+            background: #ede7f6;
+            color: #6a1b9a;
+            font-weight: 700;
         }
 
-        .card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        .nav-item .nav-icon {
+            font-size: 16px;
+            width: 22px;
+            text-align: center;
+        }
+
+        .sidebar-promo {
+            margin: 12px;
+            background: linear-gradient(135deg, #7c3aed, #6a1b9a);
+            border-radius: 14px;
+            padding: 18px 14px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .sidebar-promo .promo-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-promo p {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .sidebar-promo small {
+            font-size: 11px;
+            opacity: 0.85;
+            display: block;
+            margin: 6px 0 12px;
+        }
+
+        .promo-btn {
+            background: #fff;
+            color: #6a1b9a;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .sidebar-footer {
+            padding: 14px 16px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .admin-info p {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .admin-info small {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .main {
+            margin-left: 210px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .topbar {
+            background: #fff;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            flex-shrink: 0;
+        }
+
+        .topbar h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .topbar-right {
+            margin-left: auto;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            border-color: #6a1b9a;
+            color: #6a1b9a;
+        }
+
+        .content {
+            padding: 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .page-header {
+            background: linear-gradient(120deg, #f3eeff 60%, #e8f4ff);
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .page-header-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #7c3aed, #6a1b9a);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .page-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .page-header p {
+            font-size: 13px;
+            color: #777;
+            margin-top: 3px;
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: 16px;
             padding: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
         }
 
-        h2 {
-            margin-top: 0;
+        .table-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            flex-shrink: 0;
         }
 
         .table-wrap {
-            overflow-x: auto;
-            border: 1px solid #ececf7;
+            overflow: auto;
             border-radius: 10px;
+            border: 1px solid #ececf7;
+            flex: 1;
+        }
+
+        /* Custom Modern Scrollbar */
+        .table-wrap::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-wrap::-webkit-scrollbar-track {
+            background: #f8f9ff;
+            border-radius: 10px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: #cdd2f2;
+            border-radius: 10px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb:hover {
+            background: #a8b1ea;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             min-width: 1200px;
+            font-size: 13px;
         }
 
         thead {
-            background: #f2efff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
-        th,
-        td {
+        th {
+            background: #f7f5ff;
+            padding: 12px 14px;
             text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid #ececf7;
-            font-size: 14px;
+            font-weight: 700;
+            color: #3e2a7a;
+            white-space: nowrap;
+            border-bottom: 2px solid #ececf7;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid #f4f4f8;
+            color: #444;
             white-space: nowrap;
         }
 
+        tr:hover td {
+            background: #faf8ff;
+        }
+
+        .badge-type {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-type.performance {
+            background: #ede7f6;
+            color: #6a1b9a;
+        }
+
+        .badge-type.result {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-type.unknown {
+            background: #f5f5f5;
+            color: #777;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a1b9a, #7c3aed);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .empty-state {
-            color: #666;
             text-align: center;
-            padding: 20px;
+            padding: 40px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Action Column Styles */
+        th.action-col,
+        td.action-col {
+            position: sticky;
+            right: 0;
+            background: #fff;
+            text-align: center;
+            border-left: 1px solid #ececf7;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.02);
+        }
+
+        th.action-col {
+            background: #f7f5ff;
+            z-index: 12;
+        }
+
+        tr:hover td.action-col {
+            background: #faf8ff;
+        }
+
+        .action-flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-action {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view {
+            background: #f3eeff;
+            color: #7c3aed;
+        }
+
+        .btn-view:hover {
+            background: #7c3aed;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(124, 58, 237, 0.2);
+        }
+
+        .btn-edit {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .btn-edit:hover {
+            background: #3b82f6;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .btn-delete:hover {
+            background: #ef4444;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 17, 43, 0.4);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid #f0f0f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .btn-close {
+            background: #f5f5f5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-close:hover {
+            background: #e0e0e0;
+            color: #111;
+        }
+
+        .modal-body {
+            padding: 28px;
+            overflow-y: auto;
+        }
+
+        /* Modal Grid for View */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-item {
+            background: #f8f9ff;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid #eef0ff;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #7a80a8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .detail-val {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2b2d42;
+            word-break: break-word;
+        }
+
+        /* Form for Edit Modal */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-control {
+            padding: 10px 14px;
+            border: 1px solid #dcdce6;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .readonly-field {
+            background: #f5f5f5;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .modal-footer {
+            padding: 18px 28px;
+            border-top: 1px solid #f0f0f5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-modal {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-cancel {
+            background: #f1f1f5;
+            color: #555;
+        }
+
+        .btn-cancel:hover {
+            background: #e4e4e9;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #6a1b9a, #7c3aed);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+        }
+
+        /* Toast Message */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #22c55e;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #ef4444;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
         }
     </style>
 </head>
 
 <body>
 
-    <div class="navbar">
-        <div>📘 Student Records</div>
-        <div class="nav-links">
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-            <a href="{% url 'logout' %}">Logout</a>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>Student System</span>
         </div>
-    </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'home' %}" class="nav-item">
+                <i class="nav-icon fas fa-home"></i><span>Home</span>
+            </a>
+            <a href="{% url 'performance' %}" class="nav-item">
+                <i class="nav-icon fas fa-chart-line"></i><span>Prediction</span>
+            </a>
+            <a href="{% url 'records' %}" class="nav-item active">
+                <i class="nav-icon fas fa-folder-open"></i><span>Records</span>
+            </a>
+        </nav>
+        <div class="sidebar-promo">
+            <div class="promo-icon"><i class="fas fa-trophy"></i></div>
+            <p>Better Insights<br>Better Results</p>
+            <small>AI-powered predictions to improve student performance.</small>
+            <button class="promo-btn">Learn More</button>
+        </div>
+        <div class="sidebar-footer">
+            <div class="admin-avatar"><i class="fas fa-user"></i></div>
+            <div class="admin-info">
+                <p>Admin User</p><small>Administrator</small>
+            </div>
+        </div>
+    </aside>
 
-    <div class="container">
-        <div class="card">
-            <h2>Records Overview</h2>
+    <div class="main">
+        <div class="topbar">
+            <h2><i class="fas fa-folder-open"></i> Student Records</h2>
+            <div class="topbar-right">
+                <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Type</th>
-                            <th>Name</th>
-                            <th>Student ID</th>
-                            <th>Gender</th>
-                            <th>Age</th>
-                            <th>Level</th>
-                            <th>Course</th>
-                            <th>Study Hours</th>
-                            <th>Attendance</th>
-                            <th>Previous Marks</th>
-                            <th>Sleep Hours</th>
-                            <th>Internet</th>
-                            <th>Participation</th>
-                            <th>Assignment</th>
-                            <th>Prep</th>
-                            <th>Predicted Score</th>
-                            <th>Grade</th>
-                            <th>Output</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in records %}
-                        <tr>
-                            <td>{{ row.created_at|date:"Y-m-d H:i" }}</td>
-                            <td>{{ row.get_prediction_type_display }}</td>
-                            <td>{{ row.name|default:"-" }}</td>
-                            <td>{{ row.student_id|default:"-" }}</td>
-                            <td>{{ row.gender|default:"-" }}</td>
-                            <td>{{ row.age|default:"-" }}</td>
-                            <td>{{ row.study_level|default:"-" }}</td>
-                            <td>{{ row.course|default:"-" }}</td>
-                            <td>{{ row.study_hours }}</td>
-                            <td>{{ row.attendance }}</td>
-                            <td>{{ row.previous_marks }}</td>
-                            <td>{{ row.sleep_hours|default:"-" }}</td>
-                            <td>{{ row.internet_usage|default:"-" }}</td>
-                            <td>{{ row.participation|default:"-" }}</td>
-                            <td>{{ row.assignment|default:"-" }}</td>
-                            <td>{{ row.prep|default:"-" }}</td>
-                            <td>{{ row.predicted_score|default:"-" }}</td>
-                            <td>{{ row.predicted_grade|default:"-" }}</td>
-                            <td>{{ row.predicted_result|default:"-" }}</td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="19" class="empty-state">No records yet. Submit a prediction to see data here.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+        <div class="content">
+            <div class="page-header">
+                <div class="page-header-icon"><i class="fas fa-folder-open"></i></div>
+                <div>
+                    <h2>Records Overview</h2>
+                    <p>All student prediction records stored in the system.</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <h3>All Records</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Student ID</th>
+                                <th>Gender</th>
+                                <th>Age</th>
+                                <th>Level</th>
+                                <th>Course</th>
+                                <th>Study Hrs</th>
+                                <th>Attendance</th>
+                                <th>Prev. Marks</th>
+                                <th>Sleep Hrs</th>
+                                <th>Internet</th>
+                                <th>Participation</th>
+                                <th>Assignment</th>
+                                <th>Prep</th>
+                                <th>Score</th>
+                                <th>Grade</th>
+                                <th>Output</th>
+                                <th class="action-col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in records %}
+                            <tr id="row-{{ row.id }}" data-id="{{ row.id }}"
+                                data-date="{{ row.created_at|date:'Y-m-d H:i' }}"
+                                data-type="{{ row.get_prediction_type_display }}" data-name="{{ row.name|default:'' }}"
+                                data-studentid="{{ row.student_id|default:'' }}"
+                                data-gender="{{ row.gender|default:'' }}" data-age="{{ row.age|default:'' }}"
+                                data-studylevel="{{ row.study_level|default:'' }}"
+                                data-course="{{ row.course|default:'' }}" data-studyhours="{{ row.study_hours }}"
+                                data-attendance="{{ row.attendance }}" data-prevmarks="{{ row.previous_marks }}"
+                                data-sleephours="{{ row.sleep_hours|default:'' }}"
+                                data-internet="{{ row.internet_usage|default:'' }}"
+                                data-participation="{{ row.participation|default:'' }}"
+                                data-assignment="{{ row.assignment|default:'' }}" data-prep="{{ row.prep|default:'' }}"
+                                data-score="{{ row.predicted_score|default:'' }}"
+                                data-grade="{{ row.predicted_grade|default:'' }}"
+                                data-output="{{ row.predicted_result|default:'' }}">
+                                <td>{{ row.created_at|date:"Y-m-d H:i" }}</td>
+                                <td>
+                                    <span class="badge-type {{ row.prediction_type }}">
+                                        {{ row.get_prediction_type_display }}
+                                    </span>
+                                </td>
+                                <td>{{ row.name|default:"-" }}</td>
+                                <td>{{ row.student_id|default:"-" }}</td>
+                                <td>{{ row.gender|default:"-" }}</td>
+                                <td>{{ row.age|default:"-" }}</td>
+                                <td>{{ row.study_level|default:"-" }}</td>
+                                <td>{{ row.course|default:"-" }}</td>
+                                <td>{{ row.study_hours }}</td>
+                                <td>{{ row.attendance }}</td>
+                                <td>{{ row.previous_marks }}</td>
+                                <td>{{ row.sleep_hours|default:"-" }}</td>
+                                <td>{{ row.internet_usage|default:"-" }}</td>
+                                <td>{{ row.participation|default:"-" }}</td>
+                                <td>{{ row.assignment|default:"-" }}</td>
+                                <td>{{ row.prep|default:"-" }}</td>
+                                <td>{{ row.predicted_score|default:"-" }}</td>
+                                <td>
+                                    {% if row.predicted_grade %}
+                                    <span class="grade-badge">{{ row.predicted_grade }}</span>
+                                    {% else %}-{% endif %}
+                                </td>
+                                <td>{{ row.predicted_result|default:"-" }}</td>
+                                <td class="action-col">
+                                    <div class="action-flex">
+                                        <button class="btn-action btn-view" title="View"
+                                            onclick="openViewModal({{ row.id }})"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-action btn-edit" title="Edit"
+                                            onclick="openEditModal({{ row.id }})"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-action btn-delete" title="Delete"
+                                            onclick="deleteRecord({{ row.id }})"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="20" class="empty-state">No records yet. Submit a prediction to see data
+                                    here.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
+
+    <!-- View Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Student Prediction Details</h3>
+                <button class="btn-close" onclick="closeModal('viewModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid" id="viewDetailsContent">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-cancel" onclick="closeModal('viewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Edit Student Record</h3>
+                <button class="btn-close" onclick="closeModal('editModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="edit_record_id">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Student Name</label>
+                            <input type="text" class="form-control" id="edit_name">
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" class="form-control" id="edit_studentid">
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" class="form-control" id="edit_age">
+                        </div>
+                        <div class="form-group">
+                            <label>Course</label>
+                            <input type="text" class="form-control" id="edit_course">
+                        </div>
+                        <div class="form-group">
+                            <label>Study Level</label>
+                            <input type="text" class="form-control" id="edit_studylevel">
+                        </div>
+                        <div class="form-group">
+                            <label>Study Hours</label>
+                            <input type="number" step="0.1" class="form-control" id="edit_studyhours">
+                        </div>
+                        <div class="form-group">
+                            <label>Attendance %</label>
+                            <input type="number" step="0.1" class="form-control" id="edit_attendance">
+                        </div>
+                        <div class="form-group">
+                            <label>Previous Marks</label>
+                            <input type="number" step="0.1" class="form-control" id="edit_prevmarks">
+                        </div>
+                        <div class="form-group">
+                            <label>Predicted Score</label>
+                            <input type="number" step="0.1" class="form-control readonly-field" id="edit_score"
+                                readonly>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-cancel" onclick="closeModal('editModal')">Cancel</button>
+                <button class="btn-modal btn-save" onclick="saveRecord()">Save Updates</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg">
+        <i class="fas fa-check-circle" id="toastIcon"></i>
+        <span id="toastText">Success</span>
+    </div>
+
+    <script>
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastMsg');
+            const text = document.getElementById('toastText');
+            const icon = document.getElementById('toastIcon');
+
+            toast.className = 'toast';
+            if (isError) {
+                toast.classList.add('error');
+                icon.className = 'fas fa-exclamation-circle';
+            } else {
+                icon.className = 'fas fa-check-circle';
+            }
+
+            text.innerText = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function getRowData(id) {
+            const row = document.getElementById(`row-${id}`);
+            return {
+                id,
+                date: row.dataset.date,
+                type: row.dataset.type,
+                name: row.dataset.name,
+                studentid: row.dataset.studentid,
+                gender: row.dataset.gender,
+                age: row.dataset.age,
+                studylevel: row.dataset.studylevel,
+                course: row.dataset.course,
+                studyhours: row.dataset.studyhours,
+                attendance: row.dataset.attendance,
+                prevmarks: row.dataset.prevmarks,
+                score: row.dataset.score,
+                grade: row.dataset.grade,
+                output: row.dataset.output
+            };
+        }
+
+        function openViewModal(id) {
+            const data = getRowData(id);
+            const html = `
+            <div class="detail-item"><div class="detail-label">Student Name</div><div class="detail-val">${data.name || '-'}</div></div>
+            <div class="detail-item"><div class="detail-label">Student ID</div><div class="detail-val">${data.studentid || '-'}</div></div>
+            <div class="detail-item"><div class="detail-label">Course / Class</div><div class="detail-val">${data.course || '-'} (${data.studylevel || '-'})</div></div>
+            <div class="detail-item"><div class="detail-label">Prediction Date</div><div class="detail-val">${data.date}</div></div>
+            <div class="detail-item"><div class="detail-label">Study Hours</div><div class="detail-val">${data.studyhours || '-'}</div></div>
+            <div class="detail-item"><div class="detail-label">Attendance</div><div class="detail-val">${data.attendance || '-'}%</div></div>
+            <div class="detail-item"><div class="detail-label">Previous Marks</div><div class="detail-val">${data.prevmarks || '-'}</div></div>
+            <div class="detail-item" style="background:#f3eeff; border-color:#d8cff5;"><div class="detail-label" style="color:#6a1b9a;">Predicted Score</div><div class="detail-val" style="color:#4a148c; font-size:20px;">${data.score || '-'} <span style="font-size:14px">(${data.grade || '-'})</span></div></div>
+            <div class="detail-item full-width" style="background:#f0fff4; border-color:#bbf7d0;"><div class="detail-label" style="color:#166534;">Performance Output</div><div class="detail-val" style="color:#14532d;">${data.output || '-'}</div></div>
+        `;
+            document.getElementById('viewDetailsContent').innerHTML = html;
+            document.getElementById('viewModal').classList.add('active');
+        }
+
+        function openEditModal(id) {
+            const data = getRowData(id);
+            document.getElementById('edit_record_id').value = id;
+            document.getElementById('edit_name').value = data.name;
+            document.getElementById('edit_studentid').value = data.studentid;
+            document.getElementById('edit_age').value = data.age;
+            document.getElementById('edit_course').value = data.course;
+            document.getElementById('edit_studylevel').value = data.studylevel;
+            document.getElementById('edit_studyhours').value = data.studyhours;
+            document.getElementById('edit_attendance').value = data.attendance;
+            document.getElementById('edit_prevmarks').value = data.prevmarks;
+            document.getElementById('edit_score').value = data.score;
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        async function saveRecord() {
+            const id = document.getElementById('edit_record_id').value;
+            const payload = {
+                name: document.getElementById('edit_name').value,
+                student_id: document.getElementById('edit_studentid').value,
+                age: document.getElementById('edit_age').value,
+                course: document.getElementById('edit_course').value,
+                study_level: document.getElementById('edit_studylevel').value,
+                study_hours: document.getElementById('edit_studyhours').value,
+                attendance: document.getElementById('edit_attendance').value,
+                previous_marks: document.getElementById('edit_prevmarks').value
+            };
+
+            try {
+                const btn = document.querySelector('.btn-save');
+                btn.innerHTML = 'Saving...';
+                btn.disabled = true;
+
+                const res = await fetch(`/api/record/${id}/update/`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    showToast(data.message);
+                    closeModal('editModal');
+
+                    // Trigger dashboard stats refresh if function is available
+                    if (typeof window.refreshDashboardStats === 'function') {
+                        window.refreshDashboardStats();
+                    }
+
+                    setTimeout(() => window.location.reload(), 1000);
+                } else {
+                    showToast(data.error || 'Failed to update', true);
+                }
+            } catch (e) {
+                showToast('Network error', true);
+            } finally {
+                const btn = document.querySelector('.btn-save');
+                btn.innerHTML = 'Save Updates';
+                btn.disabled = false;
+            }
+        }
+
+        async function deleteRecord(id) {
+            if (!confirm('Are you sure you want to permanently delete this record?')) return;
+
+            try {
+                const res = await fetch(`/api/record/${id}/delete/`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(data.message);
+                    const row = document.getElementById(`row-${id}`);
+                    if (row) {
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateY(-10px)';
+                        row.style.transition = 'all 0.3s ease';
+                        setTimeout(() => row.remove(), 300);
+                    }
+
+                    // Trigger dashboard stats refresh if function is available
+                    if (typeof window.refreshDashboardStats === 'function') {
+                        window.refreshDashboardStats();
+                    }
+                } else {
+                    showToast(data.error || 'Failed to delete', true);
+                }
+            } catch (e) {
+                showToast('Network error', true);
+            }
+        }
+    </script>
 
 </body>
 
